@@ -1,19 +1,163 @@
+import Link from "next/link";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
+import { WaveformHero } from "@/components/waveform-hero";
 
 export default function Home() {
   return (
     <>
       <Nav />
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-start justify-center gap-4 px-4 py-24 sm:px-6">
-        <p className="font-mono text-xs uppercase tracking-[0.25em] text-signal">
-          Landing page under construction
-        </p>
-        <h1 className="font-display text-4xl font-medium">
-          Voicemail in. Ticket out.
-        </h1>
+      <main className="flex-1">
+        <Hero />
+        <HowItWorks />
+        <WhyVox />
+        <CtaBand />
       </main>
       <Footer />
     </>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-20 pt-16 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:pt-24">
+      <div>
+        <p className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-signal">
+          For businesses that can’t answer every call
+        </p>
+        <h1 className="font-display text-4xl font-medium leading-tight sm:text-5xl">
+          Voicemail in.
+          <br />
+          Ticket out.
+        </h1>
+        <p className="mt-5 max-w-md text-lg leading-relaxed text-muted">
+          Vox listens to the voicemails you miss, writes down what the caller
+          needs, ranks how urgent it is, and calls them back with a voice
+          confirmation — before you’ve even seen your phone.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link
+            href="/demo"
+            className="inline-flex h-12 items-center rounded-md bg-signal px-6 text-base font-medium text-ink transition-colors hover:bg-[#f2b355]"
+          >
+            Try the demo
+          </Link>
+          <Link
+            href="/signup"
+            className="inline-flex h-12 items-center rounded-md border border-line px-6 text-base text-bone transition-colors hover:border-signal/60 hover:text-signal"
+          >
+            Create an account
+          </Link>
+        </div>
+      </div>
+      <WaveformHero />
+    </section>
+  );
+}
+
+const steps = [
+  {
+    n: "01",
+    title: "A call goes unanswered",
+    body: "The caller leaves a voicemail like they always have. Nothing changes on their end.",
+  },
+  {
+    n: "02",
+    title: "Vox transcribes it",
+    body: "Speech becomes text in seconds — names, numbers, and times included.",
+  },
+  {
+    n: "03",
+    title: "The message becomes a ticket",
+    body: "Intent and urgency are classified automatically. A flooding kitchen outranks a pricing question.",
+  },
+  {
+    n: "04",
+    title: "The caller hears back",
+    body: "A generated voice callback confirms the message landed and a real person will follow up.",
+  },
+];
+
+function HowItWorks() {
+  return (
+    <section className="border-t border-line bg-slate/40">
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <h2 className="font-display text-2xl font-medium sm:text-3xl">
+          From missed call to handled, in under a minute
+        </h2>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((s) => (
+            <div
+              key={s.n}
+              className="rounded-lg border border-line bg-slate p-5"
+            >
+              <p className="font-mono text-xs text-signal">{s.n}</p>
+              <h3 className="mt-3 font-display text-lg font-medium">
+                {s.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                {s.body}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const reasons = [
+  {
+    title: "Nothing slips",
+    body: "Every voicemail becomes a row in a queue you can actually work through — not an unread icon you dread.",
+  },
+  {
+    title: "Urgent first",
+    body: "Tickets arrive ranked 1–5. Open the dashboard and the thing that can’t wait is already at the top.",
+  },
+  {
+    title: "Callers stop wondering",
+    body: "A same-day voice confirmation tells them they were heard. That alone saves the lead.",
+  },
+];
+
+function WhyVox() {
+  return (
+    <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+      <div className="grid gap-10 lg:grid-cols-3">
+        {reasons.map((r) => (
+          <div key={r.title}>
+            <h3 className="font-display text-xl font-medium text-bone">
+              {r.title}
+            </h3>
+            <p className="mt-3 leading-relaxed text-muted">{r.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function CtaBand() {
+  return (
+    <section className="border-t border-line">
+      <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-16 sm:px-6 md:flex-row md:items-center md:justify-between">
+        <div>
+          <h2 className="font-display text-2xl font-medium sm:text-3xl">
+            Hear it work
+          </h2>
+          <p className="mt-2 max-w-md text-muted">
+            Record a voicemail in your browser and watch it turn into a ticket,
+            live. No account needed.
+          </p>
+        </div>
+        <Link
+          href="/demo"
+          className="inline-flex h-12 shrink-0 items-center rounded-md bg-signal px-6 text-base font-medium text-ink transition-colors hover:bg-[#f2b355]"
+        >
+          Try the demo
+        </Link>
+      </div>
+    </section>
   );
 }

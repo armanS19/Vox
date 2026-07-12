@@ -89,7 +89,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       <button
         type="submit"
         disabled={busy}
-        className="inline-flex h-11 w-full items-center justify-center rounded-md bg-signal px-4 text-sm font-medium text-ink transition-colors hover:bg-[#f2b355] disabled:pointer-events-none disabled:opacity-40"
+        className="inline-flex h-11 w-full items-center justify-center rounded-md bg-signal px-4 text-sm font-medium text-ink transition-colors hover:bg-signal-bright disabled:pointer-events-none disabled:opacity-40"
       >
         {busy
           ? "Working…"

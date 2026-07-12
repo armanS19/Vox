@@ -7,11 +7,11 @@ type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const variants = {
   primary:
-    "bg-signal text-ink hover:bg-[#f2b355] active:bg-[#d99730] font-medium",
+    "bg-signal text-ink hover:bg-signal-bright active:bg-signal-press font-medium",
   secondary:
     "border border-line text-bone hover:border-signal/60 hover:text-signal",
   ghost: "text-muted hover:text-bone",
-  danger: "bg-alert text-ink hover:bg-[#e96e64] font-medium",
+  danger: "bg-alert text-ink hover:bg-alert-bright font-medium",
 };
 
 const sizes = {

@@ -34,7 +34,10 @@ export function TicketQueue() {
 
   if (error) {
     return (
-      <p className="rounded-md border border-alert/40 bg-slate p-4 text-sm text-alert">
+      <p className="rounded-md border border-alert/40 bg-slate p-4 text-sm text-bone">
+        <span className="mb-1 block font-mono text-xs uppercase tracking-[0.2em] text-alert">
+          error
+        </span>
         {error}
       </p>
     );
@@ -71,7 +74,7 @@ export function TicketQueue() {
           </p>
           <Link
             href="/dashboard/new"
-            className="mt-5 inline-flex h-10 items-center rounded-md bg-signal px-4 text-sm font-medium text-ink transition-colors hover:bg-[#f2b355]"
+            className="mt-5 inline-flex h-10 items-center rounded-md bg-signal px-4 text-sm font-medium text-ink transition-colors hover:bg-signal-bright"
           >
             Process a voicemail
           </Link>

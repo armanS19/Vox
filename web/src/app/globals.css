@@ -13,6 +13,12 @@
   --color-wire: #3fa796;
   --color-alert: #e2574c;
 
+  /* Interaction states of the accents — the only sanctioned deviations,
+     so hover/active colors never drift into ad-hoc hex values. */
+  --color-signal-bright: #f2b355; /* signal :hover */
+  --color-signal-press: #d99730; /* signal :active */
+  --color-alert-bright: #e96e64; /* alert :hover */
+
   --font-display: var(--font-space-grotesk), sans-serif;
   --font-sans: var(--font-inter), sans-serif;
   --font-mono: var(--font-plex-mono), monospace;

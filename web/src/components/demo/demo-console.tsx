@@ -131,7 +131,10 @@ export function DemoConsole({ authenticated }: { authenticated?: boolean }) {
           <PipelineView state={pipeline} />
         </div>
         {error && (
-          <p className="mt-4 rounded-md border border-alert/40 bg-slate p-3 text-sm text-alert">
+          <p className="mt-4 rounded-md border border-alert/40 bg-slate p-3 text-sm text-bone">
+            <span className="mb-1 block font-mono text-xs uppercase tracking-[0.2em] text-alert">
+              error
+            </span>
             {error}
           </p>
         )}

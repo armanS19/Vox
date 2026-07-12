@@ -19,7 +19,7 @@ export default function NotFound() {
         </p>
         <Link
           href="/"
-          className="mt-2 inline-flex h-11 items-center rounded-md bg-signal px-5 text-sm font-medium text-ink transition-colors hover:bg-[#f2b355]"
+          className="mt-2 inline-flex h-11 items-center rounded-md bg-signal px-5 text-sm font-medium text-ink transition-colors hover:bg-signal-bright"
         >
           Back to the start
         </Link>

@@ -157,14 +157,14 @@ export function Recorder({
           <button
             onClick={start}
             disabled={disabled}
-            className="inline-flex h-10 items-center rounded-md bg-signal px-4 text-sm font-medium text-ink transition-colors hover:bg-[#f2b355] disabled:pointer-events-none disabled:opacity-40"
+            className="inline-flex h-10 items-center rounded-md bg-signal px-4 text-sm font-medium text-ink transition-colors hover:bg-signal-bright disabled:pointer-events-none disabled:opacity-40"
           >
             Record a voicemail
           </button>
         ) : (
           <button
             onClick={stop}
-            className="inline-flex h-10 items-center rounded-md bg-alert px-4 text-sm font-medium text-ink transition-colors hover:bg-[#e96e64]"
+            className="inline-flex h-10 items-center rounded-md bg-alert px-4 text-sm font-medium text-ink transition-colors hover:bg-alert-bright"
           >
             Stop and process
           </button>

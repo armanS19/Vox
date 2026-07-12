@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export function Nav() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-ink/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line bg-ink">
       <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link
           href="/"
@@ -25,7 +25,7 @@ export function Nav() {
           </Link>
           <Link
             href="/signup"
-            className="ml-1 inline-flex h-9 items-center rounded-md bg-signal px-4 text-sm font-medium text-ink transition-colors hover:bg-[#f2b355]"
+            className="ml-1 inline-flex h-9 items-center rounded-md bg-signal px-4 text-sm font-medium text-ink transition-colors hover:bg-signal-bright"
           >
             Start free
           </Link>

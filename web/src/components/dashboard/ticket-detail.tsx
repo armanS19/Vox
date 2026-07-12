@@ -35,7 +35,10 @@ export function TicketDetail({ id }: { id: string }) {
   if (error) {
     return (
       <div>
-        <p className="rounded-md border border-alert/40 bg-slate p-4 text-sm text-alert">
+        <p className="rounded-md border border-alert/40 bg-slate p-4 text-sm text-bone">
+          <span className="mb-1 block font-mono text-xs uppercase tracking-[0.2em] text-alert">
+            error
+          </span>
           {error}
         </p>
         <Link

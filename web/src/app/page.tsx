@@ -39,7 +39,7 @@ function Hero() {
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href="/demo"
-            className="inline-flex h-12 items-center rounded-md bg-signal px-6 text-base font-medium text-ink transition-colors hover:bg-[#f2b355]"
+            className="inline-flex h-12 items-center rounded-md bg-signal px-6 text-base font-medium text-ink transition-colors hover:bg-signal-bright"
           >
             Try the demo
           </Link>
@@ -57,26 +57,36 @@ function Hero() {
   );
 }
 
+// The same four stages the demo console and the hero run — one signal
+// chain, voicemail to callback, in pipeline order.
 const steps = [
   {
     n: "01",
+    tag: "voicemail",
     title: "A call goes unanswered",
     body: "The caller leaves a voicemail like they always have. Nothing changes on their end.",
+    artifact: "REC 00:14 — new recording",
   },
   {
     n: "02",
+    tag: "transcript",
     title: "Vox transcribes it",
     body: "Speech becomes text in seconds — names, numbers, and times included.",
+    artifact: "“…my kitchen sink is flooding…”",
   },
   {
     n: "03",
+    tag: "ticket",
     title: "The message becomes a ticket",
     body: "Intent and urgency are classified automatically. A flooding kitchen outranks a pricing question.",
+    artifact: "TKT-0042 · booking · urgency 4",
   },
   {
     n: "04",
+    tag: "callback",
     title: "The caller hears back",
     body: "A generated voice callback confirms the message landed and a real person will follow up.",
+    artifact: "✓ callback placed — 00:09",
   },
 ];
 
@@ -87,22 +97,29 @@ function HowItWorks() {
         <h2 className="font-display text-2xl font-medium sm:text-3xl">
           From missed call to handled, in under a minute
         </h2>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s) => (
-            <div
-              key={s.n}
-              className="rounded-lg border border-line bg-slate p-5"
-            >
-              <p className="font-mono text-xs text-signal">{s.n}</p>
-              <h3 className="mt-3 font-display text-lg font-medium">
+            <li key={s.n}>
+              {/* stage header, styled like the console rail in the hero */}
+              <div className="flex items-center gap-3 font-mono text-xs">
+                <span className="text-signal">{s.n}</span>
+                <span className="uppercase tracking-[0.2em] text-bone">
+                  {s.tag}
+                </span>
+                <span aria-hidden="true" className="h-px flex-1 bg-line" />
+              </div>
+              <h3 className="mt-4 font-display text-lg font-medium">
                 {s.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 {s.body}
               </p>
-            </div>
+              <p className="mt-3 border-l-2 border-line pl-3 font-mono text-xs text-muted">
+                {s.artifact}
+              </p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
@@ -155,7 +172,7 @@ function CtaBand() {
         </div>
         <Link
           href="/demo"
-          className="inline-flex h-12 shrink-0 items-center rounded-md bg-signal px-6 text-base font-medium text-ink transition-colors hover:bg-[#f2b355]"
+          className="inline-flex h-12 shrink-0 items-center rounded-md bg-signal px-6 text-base font-medium text-ink transition-colors hover:bg-signal-bright"
         >
           Try the demo
         </Link>

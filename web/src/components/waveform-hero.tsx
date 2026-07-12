@@ -193,7 +193,7 @@ function TicketOverlay({ visible }: { visible: boolean }) {
         visible ? "opacity-100" : "pointer-events-none opacity-0",
       )}
     >
-      <div className="w-full max-w-md rounded-md border border-line bg-ink/95 p-4 shadow-xl">
+      <div className="w-full max-w-md rounded-md border border-line bg-ink p-4">
         <div className="mb-3 flex items-center justify-between">
           <span className="font-mono text-xs text-muted">TKT-0042</span>
           <div className="flex items-center gap-2">

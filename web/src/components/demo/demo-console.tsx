@@ -10,10 +10,13 @@ import {
   type StageKey,
 } from "@/components/demo/pipeline-view";
 import { processVoicemail, type StageEvent, type Ticket } from "@/lib/api";
+import { getSupabase } from "@/lib/supabase";
 
 type Mode = "input" | "processing" | "done" | "error";
 
-export function DemoConsole() {
+/** With `authenticated`, the signed-in owner's token rides along and the
+ * backend routes the ticket to their real queue instead of demo_tickets. */
+export function DemoConsole({ authenticated }: { authenticated?: boolean }) {
   const [mode, setMode] = useState<Mode>("input");
   const [pipeline, setPipeline] = useState<PipelineState>(initialPipeline);
   const [ticket, setTicket] = useState<Ticket | null>(null);
@@ -26,20 +29,30 @@ export function DemoConsole() {
     setTicket(null);
     setError(null);
     try {
-      await processVoicemail(blob, filename, (event: StageEvent) => {
-        if (event.stage === "complete") {
-          if (event.ticket) setTicket(event.ticket);
-          return;
-        }
-        const key = event.stage as StageKey;
-        setPipeline((p) => ({
-          ...p,
-          [key]: {
-            status: event.status === "start" ? "active" : "done",
-            event: event.status === "done" ? event : p[key].event,
-          },
-        }));
-      });
+      let accessToken: string | undefined;
+      if (authenticated) {
+        const { data } = (await getSupabase()?.auth.getSession()) ?? {};
+        accessToken = data?.session?.access_token;
+      }
+      await processVoicemail(
+        blob,
+        filename,
+        (event: StageEvent) => {
+          if (event.stage === "complete") {
+            if (event.ticket) setTicket(event.ticket);
+            return;
+          }
+          const key = event.stage as StageKey;
+          setPipeline((p) => ({
+            ...p,
+            [key]: {
+              status: event.status === "start" ? "active" : "done",
+              event: event.status === "done" ? event : p[key].event,
+            },
+          }));
+        },
+        accessToken,
+      );
       setMode("done");
     } catch (e) {
       setError(e instanceof Error ? e.message : "The pipeline failed.");

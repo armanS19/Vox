@@ -1,0 +1,25 @@
+# Render blueprint: deploys the FastAPI pipeline on the free tier.
+# The web/ frontend deploys separately on Vercel (root directory: web).
+services:
+  - type: web
+    name: vox-api
+    runtime: python
+    rootDir: api
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      # tiny fits the free tier's 512MB; bump to base on bigger instances
+      - key: WHISPER_MODEL
+        value: tiny
+      - key: CORS_ORIGINS
+        sync: false # set to your Vercel URL
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false

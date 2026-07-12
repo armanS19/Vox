@@ -65,3 +65,29 @@ uvicorn app.main:app --reload --port 8000
 Create a Supabase project, then run the SQL in `supabase/migrations/` (in order) from the Supabase SQL editor. Create two public storage buckets: `voicemails` and `callbacks`.
 
 Missing API keys degrade gracefully: the pipeline falls back to clearly-labeled stub responses so the app stays runnable end to end without any accounts.
+
+### Verifying tenant isolation
+
+After running the migrations, prove RLS blocks cross-tenant reads:
+
+```bash
+cd api
+SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... SUPABASE_ANON_KEY=... \
+  python scripts/verify_rls.py
+```
+
+It creates two throwaway tenants, confirms each can only read their own
+tickets (and that anonymous clients read nothing), then cleans up.
+
+## Deploying
+
+- **Frontend → Vercel:** import the repo, set the root directory to `web`,
+  add the `NEXT_PUBLIC_*` env vars from `web/.env.example`.
+- **Backend → Render:** the repo root has a `render.yaml` blueprint — create
+  a Blueprint service from the repo and fill in the secret env vars. The
+  free tier runs the `tiny` Whisper model; expect slower cold starts while
+  the model downloads on first request.
+- **Backend → Fly.io (alternative):** `api/Dockerfile` is ready for
+  `fly launch`.
+- Set `CORS_ORIGINS` on the API to your Vercel URL, and
+  `NEXT_PUBLIC_API_URL` on Vercel to your API URL.

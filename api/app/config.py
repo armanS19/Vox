@@ -15,6 +15,18 @@ class Settings(BaseSettings):
     whisper_model: str = "base"
     cors_origins: str = "http://localhost:3000,http://localhost:3001"
 
+    # Twilio telephony — all optional; without them the phone path is off
+    # and the browser demo keeps working exactly as before.
+    twilio_account_sid: str = ""
+    twilio_auth_token: str = ""
+    twilio_phone_number: str = ""
+    # Public https origin of this API (e.g. https://vox-api.onrender.com).
+    # Twilio signs webhooks against the URL *it* called; behind Render's
+    # proxy the request URL says http, so validation needs the real origin.
+    public_base_url: str = ""
+    # Pin phone tickets to one business; unset falls back to the oldest row.
+    vox_phone_business_id: str = ""
+
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     @property

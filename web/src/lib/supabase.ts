@@ -13,6 +13,9 @@ export type TicketRow = {
   callback_audio_url: string | null;
   status: "new" | "acknowledged" | "resolved";
   created_at: string;
+  // telephony fields; absent on rows created before migration 0003
+  source?: "demo" | "phone" | null;
+  call_sid?: string | null;
 };
 
 export type BusinessRow = {

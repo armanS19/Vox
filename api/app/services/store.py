@@ -60,6 +60,68 @@ def insert_ticket(table: str, row: dict[str, Any]) -> Optional[str]:
         return None
 
 
+def upsert_ticket_by_call_sid(row: dict[str, Any]) -> tuple[Optional[str], bool]:
+    """Insert a phone ticket, on conflict (call_sid) do nothing.
+
+    Returns (ticket_id, created). A Twilio webhook retry that races past
+    the early duplicate check hits the unique index instead and is
+    silently dropped — (None, False)."""
+    client = get_client()
+    if client is None:
+        return None, True  # unpersisted, but not a duplicate: keep going
+    try:
+        result = (
+            client.table("tickets")
+            .upsert(row, on_conflict="call_sid", ignore_duplicates=True)
+            .execute()
+        )
+        if result.data:
+            return result.data[0]["id"], True
+        return None, False
+    except Exception:
+        logger.exception("phone ticket upsert failed")
+        return None, True
+
+
+def ticket_exists_for_call(call_sid: str) -> bool:
+    """Fast idempotency check before reprocessing a retried webhook."""
+    client = get_client()
+    if client is None:
+        return False
+    try:
+        result = (
+            client.table("tickets")
+            .select("id")
+            .eq("call_sid", call_sid)
+            .limit(1)
+            .execute()
+        )
+        return bool(result.data)
+    except Exception:
+        logger.exception("call_sid lookup failed")
+        return False
+
+
+def phone_business() -> Optional[dict]:
+    """The business that owns the live phone line: pinned via
+    VOX_PHONE_BUSINESS_ID, else the oldest business (single-tenant MVP)."""
+    client = get_client()
+    if client is None:
+        return None
+    settings = get_settings()
+    try:
+        query = client.table("businesses").select("id, name")
+        if settings.vox_phone_business_id:
+            query = query.eq("id", settings.vox_phone_business_id)
+        else:
+            query = query.order("created_at", desc=False)
+        result = query.limit(1).execute()
+        return result.data[0] if result.data else None
+    except Exception:
+        logger.exception("failed to resolve the phone-line business")
+        return None
+
+
 def insert_callback_url(table: str, ticket_id: str, url: str) -> None:
     client = get_client()
     if client is None:

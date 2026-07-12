@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { WaveformHero } from "@/components/waveform-hero";
+import { LiveLine } from "@/components/live-line";
 
 export default function Home() {
   return (
@@ -49,6 +50,7 @@ function Hero() {
             Create an account
           </Link>
         </div>
+        <LiveLine className="mt-5" />
       </div>
       <WaveformHero />
     </section>

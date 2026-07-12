@@ -109,6 +109,9 @@ function TicketRowItem({
         {ticket.intent && (
           <Badge tone="signal">{ticket.intent.replace("_", " ")}</Badge>
         )}
+        <Badge tone={ticket.source === "phone" ? "wire" : "neutral"}>
+          {ticket.source === "phone" ? "phone" : "demo"}
+        </Badge>
         <span className="ml-auto font-mono text-xs text-muted">
           {new Date(ticket.created_at).toLocaleString()}
         </span>

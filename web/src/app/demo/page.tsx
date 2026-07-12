@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { DemoConsole } from "@/components/demo/demo-console";
+import { LiveLine } from "@/components/live-line";
 
 export const metadata: Metadata = {
   title: "Vox demo — record a voicemail, watch it become a ticket",
@@ -25,6 +26,7 @@ export default function DemoPage() {
           synthesis a business account gets. Demo recordings stay in an
           isolated queue and never touch customer data.
         </p>
+        <LiveLine className="mt-4" />
         <div className="mt-10">
           <DemoConsole />
         </div>

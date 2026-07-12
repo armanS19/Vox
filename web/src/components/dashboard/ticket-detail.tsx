@@ -72,6 +72,9 @@ export function TicketDetail({ id }: { id: string }) {
         {ticket.intent && (
           <Badge tone="signal">{ticket.intent.replace("_", " ")}</Badge>
         )}
+        <Badge tone={ticket.source === "phone" ? "wire" : "neutral"}>
+          {ticket.source === "phone" ? "phone" : "demo"}
+        </Badge>
         <span className="ml-auto">
           <StatusSelect ticket={ticket} onChanged={load} />
         </span>
@@ -101,7 +104,14 @@ export function TicketDetail({ id }: { id: string }) {
       </section>
 
       <section className="mt-6 grid gap-6 sm:grid-cols-2">
-        <AudioBlock label="Original voicemail" src={ticket.audio_url} />
+        <AudioBlock
+          label={
+            ticket.source === "phone"
+              ? "Call recording (via Twilio)"
+              : "Original voicemail"
+          }
+          src={ticket.audio_url}
+        />
         <AudioBlock
           label="Callback confirmation"
           src={ticket.callback_audio_url}

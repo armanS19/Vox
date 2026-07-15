@@ -18,7 +18,7 @@ export default function DemoPage() {
         <p className="font-mono text-xs uppercase tracking-[0.25em] text-signal">
           Live demo — no account needed
         </p>
-        <h1 className="mt-3 font-display text-3xl font-medium sm:text-4xl">
+        <h1 className="mt-3 font-display text-4xl font-semibold sm:text-5xl">
           The real pipeline, in your browser
         </h1>
         <p className="mt-3 max-w-xl text-muted">

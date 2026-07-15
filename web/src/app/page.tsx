@@ -26,7 +26,7 @@ function Hero() {
         <p className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-signal">
           For businesses that can’t answer every call
         </p>
-        <h1 className="font-display text-4xl font-medium leading-tight sm:text-5xl">
+        <h1 className="font-display text-5xl font-semibold leading-[0.95] sm:text-6xl">
           Voicemail in.
           <br />
           Ticket out.
@@ -94,7 +94,7 @@ function HowItWorks() {
   return (
     <section className="border-t border-line bg-slate/40">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <h2 className="font-display text-2xl font-medium sm:text-3xl">
+        <h2 className="font-display text-3xl font-semibold sm:text-4xl">
           From missed call to handled, in under a minute
         </h2>
         <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -162,7 +162,7 @@ function CtaBand() {
     <section className="border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-16 sm:px-6 md:flex-row md:items-center md:justify-between">
         <div>
-          <h2 className="font-display text-2xl font-medium sm:text-3xl">
+          <h2 className="font-display text-3xl font-semibold sm:text-4xl">
             Hear it work
           </h2>
           <p className="mt-2 max-w-md text-muted">

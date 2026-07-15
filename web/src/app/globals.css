@@ -19,8 +19,8 @@
   --color-signal-press: #db8f2b; /* signal :active */
   --color-alert-bright: #e96e64; /* alert :hover */
 
-  --font-display: var(--font-space-grotesk), sans-serif;
-  --font-sans: var(--font-inter), sans-serif;
+  --font-display: var(--font-bricolage), sans-serif;
+  --font-sans: var(--font-hanken), sans-serif;
   --font-mono: var(--font-plex-mono), monospace;
 }
 
@@ -28,6 +28,14 @@ body {
   background: var(--color-ink);
   color: var(--color-bone);
   font-family: var(--font-sans);
+}
+
+/* Intentional display treatment: Bricolage carries weight, so headline type
+   is tracked tight and optically dense. One rule, applied everywhere the
+   display face lands — no per-heading tracking utilities scattered around. */
+.font-display {
+  letter-spacing: -0.02em;
+  font-feature-settings: "ss01", "cv01";
 }
 
 ::selection {

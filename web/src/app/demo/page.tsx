@@ -15,7 +15,7 @@ export default function DemoPage() {
     <>
       <Nav />
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-12 sm:px-6">
-        <p className="font-mono text-xs uppercase tracking-[0.25em] text-signal">
+        <p className="font-mono text-xs uppercase tracking-[0.25em] text-muted">
           Live demo — no account needed
         </p>
         <h1 className="mt-3 font-display text-4xl font-semibold sm:text-5xl">

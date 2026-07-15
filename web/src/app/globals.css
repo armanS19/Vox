@@ -38,6 +38,39 @@ body {
   font-feature-settings: "ss01", "cv01";
 }
 
+/* The console screen — the design's one signature flourish. A contained
+   analog-equipment treatment: fine scanlines plus a soft amber phosphor
+   glow, so the hero panel reads as a real dispatch monitor rather than a
+   div. Static on purpose; the waveform is the only thing that moves. */
+.console-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 2px,
+      rgba(0, 0, 0, 0.24) 3px
+    ),
+    radial-gradient(
+      130% 90% at 50% 42%,
+      color-mix(in srgb, var(--color-signal) 12%, transparent) 0%,
+      transparent 62%
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Drop the scanlines for anyone who's asked for a calmer screen. */
+  .console-screen::after {
+    background: radial-gradient(
+      130% 90% at 50% 42%,
+      color-mix(in srgb, var(--color-signal) 10%, transparent) 0%,
+      transparent 62%
+    );
+  }
+}
+
 ::selection {
   background: color-mix(in srgb, var(--color-signal) 80%, transparent);
   color: var(--color-ink);

@@ -23,7 +23,7 @@ function Hero() {
   return (
     <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-20 pt-16 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:pt-24">
       <div>
-        <p className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-signal">
+        <p className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-muted">
           For businesses that can’t answer every call
         </p>
         <h1 className="font-display text-5xl font-semibold leading-[0.95] sm:text-6xl">

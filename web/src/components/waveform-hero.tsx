@@ -50,7 +50,7 @@ export function WaveformHero() {
   return (
     <div className="w-full overflow-hidden rounded-lg border border-line bg-slate">
       <ConsoleHeader phase={shown} />
-      <div className="relative h-64 sm:h-72">
+      <div className="console-screen relative h-64 sm:h-72">
         <WaveformCanvas
           quiet={shown !== "listening"}
           frozen={reduced}

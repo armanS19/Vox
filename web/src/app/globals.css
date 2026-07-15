@@ -9,14 +9,14 @@
   --color-line: #2b3242; /* hairline borders on dark surfaces */
   --color-bone: #edeae0;
   --color-muted: #9aa0ad; /* secondary text */
-  --color-signal: #e8a33d;
+  --color-signal: #f2a341;
   --color-wire: #3fa796;
   --color-alert: #e2574c;
 
   /* Interaction states of the accents — the only sanctioned deviations,
      so hover/active colors never drift into ad-hoc hex values. */
-  --color-signal-bright: #f2b355; /* signal :hover */
-  --color-signal-press: #d99730; /* signal :active */
+  --color-signal-bright: #ffb84d; /* signal :hover */
+  --color-signal-press: #db8f2b; /* signal :active */
   --color-alert-bright: #e96e64; /* alert :hover */
 
   --font-display: var(--font-space-grotesk), sans-serif;
